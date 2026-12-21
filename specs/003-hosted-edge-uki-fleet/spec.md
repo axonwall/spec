@@ -2,7 +2,7 @@
 
 ## Overview
 
-Axonwall Edge appliances (`zeus`, `suzuki`, `kabuki`, `sukiyaki`) run as **Zero-Shell Unified Kernel Images (UKIs)** powered by `axonwall-satellite`. They expose no SSH daemon and accept zero direct shell configuration; instead, they connect outbound over mutual TLS (mTLS) to the host `axonwall-controller` (`:2966`) for `DesiredState` synchronization, `nftables` updates, diagnostics, and cryptographically verified A/B ESP `kexec_file_load` upgrades.
+Axonwall Edge appliances (e.g., `edge-01`, `edge-02`) run as **Zero-Shell Unified Kernel Images (UKIs)** powered by `axonwall-satellite`. They expose no SSH daemon and accept zero direct shell configuration; instead, they connect outbound over mutual TLS (mTLS) to the host `axonwall-controller` (`:2966`) for `DesiredState` synchronization, `nftables` updates, diagnostics, and cryptographically verified A/B ESP `kexec_file_load` upgrades.
 
 ## Functional Requirements
 

@@ -72,14 +72,14 @@ Exit code: `2` (non-zero).
 curl -sk --cert /etc/axonwall/certs/ui-client.crt \
   --key /etc/axonwall/certs/ui-client.key \
   -H "Authorization: Bearer $AXONWALL_FLEET_ADMIN_TOKEN" \
-  "https://127.0.0.1:2966/api/v1/fleet/subordinate/diagnose?satelliteId=zeus"
+  "https://127.0.0.1:2966/api/v1/fleet/subordinate/diagnose?satelliteId=edge-01"
 ```
 **Expected Output:**
 ```json
 {
   "success": true,
   "connected": true,
-  "satelliteId": "zeus",
+  "satelliteId": "edge-01",
   "mtlsVerified": true,
   "lastNftSyncError": null,
   "diagnostics": { "nftActive": true, "nftConfirmed": true, "healthy": true }
