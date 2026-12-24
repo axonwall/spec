@@ -9,7 +9,7 @@
 ## 2. Non-Negotiable Axonwall Security & Operational Invariants
 
 1. **Zero-Shell Hosted Edge UKI Architecture**:
-   - Hosted Edge UKIs (`axonwall-vm-100`, `zeus`, `suzuki`, `kabuki`, `sukiyaki`) have no SSH shell and are NEVER configured directly.
+   - Hosted Edge UKIs (e.g., `edge-01`, `edge-02`) have no SSH shell and are NEVER configured directly.
    - All firewall, NAT, port-forward, and routing changes MUST be applied on the pairing **Axonwall Host** (`/etc/axonwall/virt.yaml` `hostedEdge.portForwards` and `/etc/axonwall/firewall.yaml`, followed by `axonwallctl validate && axonwallctl apply`).
    - On single-node Axonwall Hosts with Hosted Edge UKI failover (`peerAddress: ""`), host `nodeRole` MUST remain `master` so OpenLDAP and config writes remain authoritative.
 2. **Fail-Closed Cryptography & Atomic OTA Updates**:

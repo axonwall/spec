@@ -22,6 +22,7 @@ Axonwall is a declarative Linux Next-Generation Firewall (NGFW), virtualization,
 2. **Firewall & Dataplane (`specs/002-firewall-dataplane/spec.md`)**: Deterministic `nftables` compilation preserves anti-lockout rules, compiles WAN/LAN/DNAT/port-forward policies, and enforces `tcp/636` LDAPS reachability when `slapd` and `k3s` are active.
 3. **Hosted Edge UKI Fleet (`specs/003-hosted-edge-uki-fleet/spec.md`)**: Zero-Shell Edge UKIs receive compiled `DesiredState` and `nftables` over mTLS from the host controller (`POST /api/v1/fleet/sync`), fetch cached `.efi` images via `GET /api/v1/fleet/kexec/image?sha256=<hex>`, and verify both `.efi.sig` and PE/COFF Authenticode signatures before `kexec_file_load`.
 4. **Identity, HA & K3s Storage (`specs/004-identity-ha-k3s-storage/spec.md`)**: Runtime OpenLDAP CRUD binds as `cn=svc-axonwalld,ou=services,<baseDN>` using newline-free `0600` `daemon.pw`, HA standby nodes remain read-only for directory mutations, and K3s supports `axonwall-zfs-local` (`RWO`), `axonwall-replicated-ha`, and `axonwall-zfs-rwx` (`RWX` NFS Ganesha).
+5. **Opt-In Edge UKI Threat Harvester (`specs/005-uki-threat-harvester/spec.md`)**: `ebpf-threat-harvester` is a first-class opt-in UKI plugin (`-tags threat_harvester`, `--with-plugin ebpf-threat-harvester`) capturing bounded-RAM Ring-0 TCX events on the UKI and streaming `HARVESTER_EVENTS` over mTLS to the host `axonwalld` correlator and storage engine.
 
 ## 3. Worked Input/Output Examples
 
@@ -72,14 +73,14 @@ Exit code: `2` (non-zero).
 curl -sk --cert /etc/axonwall/certs/ui-client.crt \
   --key /etc/axonwall/certs/ui-client.key \
   -H "Authorization: Bearer $AXONWALL_FLEET_ADMIN_TOKEN" \
-  "https://127.0.0.1:2966/api/v1/fleet/subordinate/diagnose?satelliteId=zeus"
+  "https://127.0.0.1:2966/api/v1/fleet/subordinate/diagnose?satelliteId=edge-01"
 ```
 **Expected Output:**
 ```json
 {
   "success": true,
   "connected": true,
-  "satelliteId": "zeus",
+  "satelliteId": "edge-01",
   "mtlsVerified": true,
   "lastNftSyncError": null,
   "diagnostics": { "nftActive": true, "nftConfirmed": true, "healthy": true }

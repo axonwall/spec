@@ -14,7 +14,8 @@ This repository is the tamper-isolated **RepoSpec** specification repository for
     ├── 001-baseline/spec.md                    # DesiredState, YAML sync & axonwallctl contract
     ├── 002-firewall-dataplane/spec.md          # Deterministic nftables, NAT, anti-lockout & eBPF
     ├── 003-hosted-edge-uki-fleet/spec.md       # Zero-Shell Hosted Edge UKI, mTLS & signed kexec
-    └── 004-identity-ha-k3s-storage/spec.md     # OpenLDAP, HA authority & OpenEBS ZFS RWO/RWX
+    ├── 004-identity-ha-k3s-storage/spec.md     # OpenLDAP, HA authority & OpenEBS ZFS RWO/RWX
+    └── 005-uki-threat-harvester/spec.md        # Opt-in Edge UKI eBPF Threat Harvester plugin
 ```
 
 ## Evolution Workflow (Spec Mode → Code Mode)
